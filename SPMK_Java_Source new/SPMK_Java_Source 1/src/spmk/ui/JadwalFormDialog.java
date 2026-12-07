@@ -52,9 +52,20 @@ public class JadwalFormDialog extends JDialog {
         JPanel root = new JPanel(new BorderLayout(0, 20));
         root.setBackground(Color.WHITE);
         root.setBorder(new EmptyBorder(25, 28, 22, 28));
+        JPanel headingPanel = new JPanel();
+        headingPanel.setOpaque(false);
+        headingPanel.setLayout(new BoxLayout(headingPanel, BoxLayout.Y_AXIS));
         JLabel heading = new JLabel("Informasi Jadwal Kuliah");
-        heading.setFont(new Font("SansSerif", Font.BOLD, 20));
-        heading.setForeground(UiStyle.TEXT);
+        heading.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        heading.setForeground(UiStyle.NAVY);
+        heading.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        JLabel description = new JLabel("Lengkapi data di bawah ini, lalu simpan jadwalnya.");
+        description.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        description.setForeground(UiStyle.MUTED);
+        description.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        headingPanel.add(heading);
+        headingPanel.add(Box.createVerticalStrut(6));
+        headingPanel.add(description);
 
         JPanel grid = new JPanel(new GridLayout(4, 2, 16, 15));
         grid.setOpaque(false);
@@ -84,7 +95,7 @@ public class JadwalFormDialog extends JDialog {
         actions.setOpaque(false);
         actions.add(cancel);
         actions.add(save);
-        root.add(heading, BorderLayout.NORTH);
+        root.add(headingPanel, BorderLayout.NORTH);
         root.add(grid, BorderLayout.CENTER);
         root.add(actions, BorderLayout.SOUTH);
         setContentPane(root);
@@ -95,8 +106,11 @@ public class JadwalFormDialog extends JDialog {
         wrapper.setOpaque(false);
         wrapper.setLayout(new BoxLayout(wrapper, BoxLayout.Y_AXIS));
         JLabel title = new JLabel(label);
-        title.setFont(new Font("SansSerif", Font.BOLD, 12));
+        title.setFont(new Font("Segoe UI", Font.BOLD, 12));
         title.setForeground(UiStyle.TEXT);
+        title.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        component.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        wrapper.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
         component.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
         wrapper.add(title);
         wrapper.add(Box.createVerticalStrut(7));

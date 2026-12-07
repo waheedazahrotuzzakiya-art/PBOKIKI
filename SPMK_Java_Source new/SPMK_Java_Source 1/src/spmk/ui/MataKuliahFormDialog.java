@@ -47,6 +47,8 @@ public class MataKuliahFormDialog extends JDialog {
                 : "Perubahan nama akan diterapkan pada jadwal yang menggunakannya.");
         description.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         description.setForeground(UiStyle.MUTED);
+        title.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        description.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
         heading.add(title);
         heading.add(Box.createVerticalStrut(6));
         heading.add(description);
@@ -60,8 +62,10 @@ public class MataKuliahFormDialog extends JDialog {
         UiStyle.styleField(namaMataKuliah);
         namaMataKuliah.setText(namaAwal == null ? "" : namaAwal);
         namaMataKuliah.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
+        label.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
         fieldPanel.add(label);
         fieldPanel.add(Box.createVerticalStrut(7));
+        namaMataKuliah.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
         fieldPanel.add(namaMataKuliah);
 
         JButton cancel = UiStyle.secondaryButton("Batal");

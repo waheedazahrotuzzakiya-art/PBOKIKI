@@ -134,9 +134,61 @@ public class MainFrame extends JFrame {
         addDocumentListener(filterKelas, this::refreshTable);
     }
 
+    private JPanel createProfileCard() {
+        JPanel card = new JPanel(new BorderLayout(12, 0)) {
+            @Override
+            protected void paintComponent(Graphics graphics) {
+                Graphics2D g2 = (Graphics2D) graphics.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(new Color(255, 255, 255, 20));
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 14, 14);
+                g2.setColor(new Color(255, 255, 255, 28));
+                g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 14, 14);
+                g2.dispose();
+                super.paintComponent(graphics);
+            }
+        };
+        card.setOpaque(false);
+        card.setBorder(new EmptyBorder(10, 12, 10, 12));
+        card.setAlignmentX(Component.LEFT_ALIGNMENT);
+        card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 62));
+        JLabel avatar = new JLabel(initials(username), SwingConstants.CENTER) {
+            @Override
+            protected void paintComponent(Graphics graphics) {
+                Graphics2D g2 = (Graphics2D) graphics.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(new Color(125, 185, 255));
+                g2.fillOval(0, 0, getWidth() - 1, getHeight() - 1);
+                g2.dispose();
+                super.paintComponent(graphics);
+            }
+        };
+        avatar.setOpaque(false);
+        avatar.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        avatar.setForeground(UiStyle.NAVY);
+        avatar.setPreferredSize(new Dimension(38, 38));
+        JLabel name = new JLabel(username);
+        name.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        name.setForeground(Color.WHITE);
+        JLabel roleText = new JLabel("Akses " + role.toString());
+        roleText.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        roleText.setForeground(new Color(170, 192, 222));
+        JPanel text = new JPanel();
+        text.setOpaque(false);
+        text.setLayout(new BoxLayout(text, BoxLayout.Y_AXIS));
+        text.add(Box.createVerticalGlue());
+        text.add(name);
+        text.add(Box.createVerticalStrut(1));
+        text.add(roleText);
+        text.add(Box.createVerticalGlue());
+        card.add(avatar, BorderLayout.WEST);
+        card.add(text, BorderLayout.CENTER);
+        return card;
+    }
+
     private JPanel createSidebar() {
         JPanel sidebar = UiStyle.gradientPanel(new BorderLayout(),
-                new Color(17, 38, 69), new Color(30, 75, 128));
+                new Color(12, 27, 58), new Color(22, 52, 104));
         sidebar.setPreferredSize(new Dimension(260, 0));
         sidebar.setBorder(new EmptyBorder(18, 16, 14, 16));
 
@@ -146,7 +198,7 @@ public class MainFrame extends JFrame {
         menu.setBorder(new EmptyBorder(0, 5, 8, 5));
         menu.setAlignmentX(Component.CENTER_ALIGNMENT);
         menu.add(createBrand());
-        menu.add(Box.createVerticalStrut(22));
+        menu.add(Box.createVerticalStrut(16));
         menu.add(sectionLabel("NAVIGASI"));
         addMenuItem(menu, "Dashboard", "dashboard");
         addMenuItem(menu, "Jadwal Kuliah", "schedules");
@@ -167,16 +219,17 @@ public class MainFrame extends JFrame {
         bottom.setBorder(new EmptyBorder(10, 5, 0, 5));
         JLabel roleLabel = new JLabel("AKSES  " + role.toString().toUpperCase());
         roleLabel.setFont(new Font("Segoe UI", Font.BOLD, 10));
-        roleLabel.setForeground(new Color(192, 211, 234));
-        roleLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        roleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        roleLabel.setForeground(new Color(148, 170, 201));
+        roleLabel.setHorizontalAlignment(SwingConstants.LEFT);
+        roleLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        roleLabel.setBorder(new EmptyBorder(0, 16, 6, 0));
         JButton logout = UiStyle.sidebarButton("Logout", false);
-        logout.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        logout.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         logout.setIcon(new SidebarIcon(6));
         logout.setIconTextGap(12);
         logout.setHorizontalTextPosition(SwingConstants.RIGHT);
-        logout.setHorizontalAlignment(SwingConstants.CENTER);
-        logout.setAlignmentX(Component.CENTER_ALIGNMENT);
+        logout.setHorizontalAlignment(SwingConstants.LEFT);
+        logout.setAlignmentX(Component.LEFT_ALIGNMENT);
         logout.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
         logout.addActionListener(event -> {
             try {
@@ -187,7 +240,8 @@ public class MainFrame extends JFrame {
             new LoginFrame().setVisible(true);
             dispose();
         });
-        bottom.add(roleLabel);
+        bottom.add(createProfileCard());
+        bottom.add(Box.createVerticalStrut(8));
         bottom.add(logout);
         JScrollPane menuScroll = new JScrollPane(menu,
                 JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
@@ -201,11 +255,12 @@ public class MainFrame extends JFrame {
     }
 
     private JPanel createBrand() {
-        JPanel brand = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
+        JPanel brand = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 0));
         brand.setOpaque(false);
-        brand.setAlignmentX(Component.CENTER_ALIGNMENT);
-        JLabel logo = new JLabel(UiStyle.logoIcon(50));
-        logo.setPreferredSize(new Dimension(50, 50));
+        brand.setAlignmentX(Component.LEFT_ALIGNMENT);
+        brand.setMaximumSize(new Dimension(Integer.MAX_VALUE, 52));
+        JLabel logo = new JLabel(UiStyle.logoIcon(44));
+        logo.setPreferredSize(new Dimension(44, 44));
         brand.add(logo);
 
         JPanel text = new JPanel();
@@ -227,27 +282,27 @@ public class MainFrame extends JFrame {
     private JLabel sectionLabel(String text) {
         JLabel label = new JLabel(text);
         label.setFont(new Font("Segoe UI", Font.BOLD, 10));
-        label.setForeground(new Color(174, 197, 223));
-        label.setHorizontalAlignment(SwingConstants.CENTER);
-        label.setAlignmentX(Component.CENTER_ALIGNMENT);
-        label.setBorder(new EmptyBorder(8, 0, 8, 0));
+        label.setForeground(new Color(148, 170, 201));
+        label.setHorizontalAlignment(SwingConstants.LEFT);
+        label.setAlignmentX(Component.LEFT_ALIGNMENT);
+        label.setBorder(new EmptyBorder(8, 16, 6, 0));
         return label;
     }
 
     private void addMenuItem(JPanel menu, String text, String page) {
         JButton button = UiStyle.sidebarButton(text, false);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        button.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         button.setIcon(new SidebarIcon(sidebarIconType(page)));
         button.setIconTextGap(12);
         button.setHorizontalTextPosition(SwingConstants.RIGHT);
-        button.setHorizontalAlignment(SwingConstants.CENTER);
-        button.setAlignmentX(Component.CENTER_ALIGNMENT);
-        button.setMaximumSize(new Dimension(Integer.MAX_VALUE, 44));
+        button.setHorizontalAlignment(SwingConstants.LEFT);
+        button.setAlignmentX(Component.LEFT_ALIGNMENT);
+        button.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
         button.addActionListener(event -> navigate(page));
         menuButtons.add(button);
         menuPages.add(page);
         menu.add(button);
-        menu.add(Box.createVerticalStrut(7));
+        menu.add(Box.createVerticalStrut(4));
     }
 
     private int sidebarIconType(String page) {
@@ -267,10 +322,19 @@ public class MainFrame extends JFrame {
 
         JPanel profile = new JPanel(new BorderLayout(10, 0));
         profile.setOpaque(false);
-        JLabel avatar = new JLabel(initials(username), SwingConstants.CENTER);
+        JLabel avatar = new JLabel(initials(username), SwingConstants.CENTER) {
+            @Override
+            protected void paintComponent(Graphics graphics) {
+                Graphics2D g2 = (Graphics2D) graphics.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(UiStyle.SOFT_BLUE);
+                g2.fillOval(0, 0, getWidth() - 1, getHeight() - 1);
+                g2.dispose();
+                super.paintComponent(graphics);
+            }
+        };
         avatar.setPreferredSize(new Dimension(38, 38));
-        avatar.setOpaque(true);
-        avatar.setBackground(UiStyle.SOFT_BLUE);
+        avatar.setOpaque(false);
         avatar.setForeground(UiStyle.BLUE);
         avatar.setFont(new Font("Segoe UI", Font.BOLD, 13));
         JPanel identity = new JPanel();
@@ -403,61 +467,85 @@ public class MainFrame extends JFrame {
     }
 
     private JPanel createDashboardHeader() {
-        JPanel header = UiStyle.cardPanel(new BorderLayout(18, 0), 18);
-        header.setBorder(new EmptyBorder(20, 22, 20, 22));
+        JPanel header = new JPanel(new BorderLayout(18, 0)) {
+            @Override
+            protected void paintComponent(Graphics graphics) {
+                Graphics2D g2 = (Graphics2D) graphics.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                int w = getWidth();
+                int h = getHeight() - 4;
+                java.awt.Shape clip = new java.awt.geom.RoundRectangle2D.Float(0, 0, w, h, 22, 22);
+                g2.setColor(new Color(24, 48, 82, 22));
+                g2.fillRoundRect(0, 4, w, h, 22, 22);
+                g2.setPaint(new java.awt.GradientPaint(0, 0, new Color(15, 32, 64), w, h, new Color(37, 99, 235)));
+                g2.fill(clip);
+                g2.setClip(clip);
+                g2.setColor(new Color(255, 255, 255, 20));
+                g2.fillOval(w - 190, -90, 280, 280);
+                g2.setColor(new Color(255, 255, 255, 14));
+                g2.fillOval(w - 330, h - 90, 220, 220);
+                g2.setColor(new Color(255, 255, 255, 10));
+                g2.fillOval(-60, h - 60, 160, 160);
+                g2.dispose();
+                super.paintComponent(graphics);
+            }
+        };
+        header.setOpaque(false);
+        header.setBorder(new EmptyBorder(24, 28, 30, 28));
 
         JPanel introduction = new JPanel();
         introduction.setOpaque(false);
         introduction.setLayout(new BoxLayout(introduction, BoxLayout.Y_AXIS));
-        JLabel title = new JLabel("Dashboard");
-        title.setFont(new Font("Segoe UI", Font.BOLD, 27));
-        title.setForeground(UiStyle.NAVY);
-        JLabel greeting = new JLabel("Selamat datang, " + username);
-        greeting.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        greeting.setForeground(UiStyle.BLUE);
-        JLabel description = new JLabel("<html><div style='width:300px'>Ringkasan aktivitas akademik "
-                + "dan pengelolaan jadwal perkuliahan Anda.</div></html>");
-        description.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        description.setForeground(UiStyle.MUTED);
         JLabel program = new JLabel("PROGRAM STUDI SISTEM INFORMASI");
-        program.setFont(new Font("Segoe UI", Font.BOLD, 10));
-        program.setForeground(new Color(54, 104, 182));
-        introduction.add(title);
-        introduction.add(Box.createVerticalStrut(3));
-        introduction.add(greeting);
-        introduction.add(Box.createVerticalStrut(7));
-        introduction.add(description);
-        introduction.add(Box.createVerticalStrut(10));
+        program.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        program.setForeground(new Color(166, 203, 255));
+        program.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel title = new JLabel("Selamat datang, " + username);
+        title.setFont(new Font("Segoe UI", Font.BOLD, 26));
+        title.setForeground(Color.WHITE);
+        title.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel description = new JLabel("<html><div style='width:360px'>Ringkasan aktivitas akademik "
+                + "dan pengelolaan jadwal perkuliahan Anda.</div></html>");
+        description.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        description.setForeground(new Color(214, 226, 243));
+        description.setAlignmentX(Component.LEFT_ALIGNMENT);
         introduction.add(program);
+        introduction.add(Box.createVerticalStrut(8));
+        introduction.add(title);
+        introduction.add(Box.createVerticalStrut(6));
+        introduction.add(description);
 
         JPanel information = new JPanel();
         information.setOpaque(false);
         information.setLayout(new BoxLayout(information, BoxLayout.Y_AXIS));
-        information.setPreferredSize(new Dimension(220, 100));
-        JLabel today = new JLabel(namaHari(LocalDate.now().getDayOfWeek()) + "  |  "
+        information.setPreferredSize(new Dimension(270, 100));
+        JLabel today = new JLabel(namaHari(LocalDate.now().getDayOfWeek()) + ",  "
                 + LocalDate.now().format(DateTimeFormatter.ofPattern("d MMM yyyy", new Locale("id", "ID"))));
-        today.setFont(new Font("Segoe UI", Font.BOLD, 11));
-        today.setForeground(UiStyle.TEXT);
-        JLabel term = new JLabel("<html><div style='width:205px'>Tahun akademik dan semester aktif "
+        today.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        today.setForeground(Color.WHITE);
+        today.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel term = new JLabel("<html><div style='width:250px'>Tahun akademik dan semester aktif "
                 + "belum diatur.</div></html>");
-        term.setFont(new Font("Segoe UI", Font.PLAIN, 10));
-        term.setForeground(UiStyle.MUTED);
+        term.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        term.setForeground(new Color(196, 213, 238));
+        term.setAlignmentX(Component.LEFT_ALIGNMENT);
         JLabel scope = new JLabel();
-        scope.setFont(new Font("Segoe UI", Font.PLAIN, 10));
-        scope.setForeground(UiStyle.MUTED);
+        scope.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        scope.setForeground(new Color(196, 213, 238));
+        scope.setAlignmentX(Component.LEFT_ALIGNMENT);
         if (role == Role.DOSEN) {
-            scope.setText("<html><div style='width:205px'>Ringkasan hanya mencakup jadwal dengan nama "
+            scope.setText("<html><div style='width:250px'>Ringkasan hanya mencakup jadwal dengan nama "
                     + "dosen yang cocok dengan username login.</div></html>");
         } else if (role == Role.MAHASISWA) {
-            scope.setText("<html><div style='width:205px'>Semester dan kelas belum tersedia di profil "
+            scope.setText("<html><div style='width:250px'>Semester dan kelas belum tersedia di profil "
                     + "demo; jadwal belum dapat dipersonalisasi.</div></html>");
         } else {
-            scope.setText("<html><div style='width:205px'>Data tersimpan sementara selama sesi aplikasi.</div></html>");
+            scope.setText("<html><div style='width:250px'>Data tersimpan sementara selama sesi aplikasi.</div></html>");
         }
         information.add(today);
         information.add(Box.createVerticalStrut(8));
         information.add(term);
-        information.add(Box.createVerticalStrut(6));
+        information.add(Box.createVerticalStrut(4));
         information.add(scope);
         header.add(introduction, BorderLayout.CENTER);
         header.add(information, BorderLayout.EAST);
@@ -513,6 +601,36 @@ public class MainFrame extends JFrame {
         return heading;
     }
 
+    private JPanel iconBadge(int iconType, boolean circle, int box, int iconSize) {
+        return iconBadge(iconType, circle, box, iconSize, null);
+    }
+
+    private JPanel iconBadge(int iconType, boolean circle, int box, int iconSize, Color tint) {
+        final Color fill = tint == null ? UiStyle.SOFT_BLUE
+                : new Color(tint.getRed(), tint.getGreen(), tint.getBlue(), 34);
+        final Color glyph = tint == null ? UiStyle.BLUE : tint;
+        JPanel badge = new JPanel(new GridBagLayout()) {
+            @Override
+            protected void paintComponent(Graphics graphics) {
+                Graphics2D g2 = (Graphics2D) graphics.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(fill);
+                if (circle) {
+                    g2.fillOval(0, 0, getWidth(), getHeight());
+                } else {
+                    g2.fillRoundRect(0, 0, getWidth(), getHeight(), 14, 14);
+                }
+                g2.dispose();
+                super.paintComponent(graphics);
+            }
+        };
+        badge.setOpaque(false);
+        badge.setPreferredSize(new Dimension(box, box));
+        badge.setMinimumSize(new Dimension(box, box));
+        badge.add(new JLabel(new DashboardIcon(iconType, glyph, iconSize)));
+        return badge;
+    }
+
     private JButton quickAction(String title, String description, int icon, final Runnable action) {
         JButton button = new JButton() {
             @Override
@@ -521,37 +639,42 @@ public class MainFrame extends JFrame {
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
                 boolean hover = getModel().isRollover();
                 g2.setColor(new Color(24, 48, 82, hover ? 18 : 10));
-                g2.fillRoundRect(0, 4, getWidth() - 1, getHeight() - 5, 16, 16);
-                g2.setColor(hover ? new Color(234, 241, 252) : Color.WHITE);
-                g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 5, 16, 16);
-                g2.setColor(hover ? new Color(154, 183, 226) : UiStyle.BORDER);
-                g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 5, 16, 16);
+                g2.fillRoundRect(0, 3, getWidth() - 1, getHeight() - 4, 16, 16);
+                g2.setColor(hover ? new Color(239, 246, 255) : Color.WHITE);
+                g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 4, 16, 16);
+                g2.setColor(hover ? new Color(147, 181, 238) : UiStyle.BORDER);
+                g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 4, 16, 16);
                 g2.dispose();
                 super.paintComponent(graphics);
             }
         };
-        button.setLayout(new BorderLayout(12, 0));
+        button.setLayout(new BorderLayout(14, 0));
         button.setOpaque(false);
         button.setContentAreaFilled(false);
         button.setFocusPainted(false);
-        button.setBorder(new EmptyBorder(12, 14, 14, 14));
+        button.setBorder(new EmptyBorder(10, 16, 14, 16));
         button.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
-        button.setPreferredSize(new Dimension(240, 82));
+        button.setPreferredSize(new Dimension(240, 78));
         button.getAccessibleContext().setAccessibleName(title);
         button.setToolTipText(title + ": " + description);
-        button.add(new JLabel(new DashboardIcon(icon)), BorderLayout.WEST);
+        JPanel iconHolder = new JPanel(new GridBagLayout());
+        iconHolder.setOpaque(false);
+        iconHolder.add(iconBadge(icon, false, 44, 20));
+        button.add(iconHolder, BorderLayout.WEST);
         JPanel labels = new JPanel();
         labels.setOpaque(false);
         labels.setLayout(new BoxLayout(labels, BoxLayout.Y_AXIS));
         JLabel name = new JLabel(title);
-        name.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        name.setFont(new Font("Segoe UI", Font.BOLD, 13));
         name.setForeground(UiStyle.TEXT);
         JLabel detail = new JLabel("<html><div style='width:210px'>" + description + "</div></html>");
-        detail.setFont(new Font("Segoe UI", Font.PLAIN, 10));
+        detail.setFont(new Font("Segoe UI", Font.PLAIN, 11));
         detail.setForeground(UiStyle.MUTED);
+        labels.add(Box.createVerticalGlue());
         labels.add(name);
-        labels.add(Box.createVerticalStrut(4));
+        labels.add(Box.createVerticalStrut(3));
         labels.add(detail);
+        labels.add(Box.createVerticalGlue());
         button.add(labels, BorderLayout.CENTER);
         button.addActionListener(event -> action.run());
         return button;
@@ -559,47 +682,32 @@ public class MainFrame extends JFrame {
 
     private JPanel statCard(String title, String value, String caption,
             Color background, Color accent, int iconType) {
-        JPanel card = UiStyle.pastelCardPanel(new BorderLayout(12, 0), 16, background, accent);
-        card.setBorder(new EmptyBorder(14, 14, 14, 14));
-        card.setPreferredSize(new Dimension(220, 104));
-        JPanel accentBar = new JPanel();
-        accentBar.setPreferredSize(new Dimension(4, 0));
-        accentBar.setBackground(accent);
+        JPanel card = UiStyle.cardPanel(new BorderLayout(0, 4), 16);
+        card.setBorder(new EmptyBorder(14, 18, 18, 14));
+        card.setPreferredSize(new Dimension(220, 134));
         JLabel name = new JLabel(title);
-        name.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        name.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         name.setForeground(UiStyle.MUTED);
         JLabel number = new JLabel(value);
-        number.setFont(new Font("Segoe UI", Font.BOLD, 26));
+        number.setFont(new Font("Segoe UI", Font.BOLD, 28));
         number.setForeground(UiStyle.NAVY);
+        number.setAlignmentX(Component.LEFT_ALIGNMENT);
         JLabel note = new JLabel(caption);
-        note.setText("<html>" + caption + "</html>");
-        note.setFont(new Font("Segoe UI", Font.PLAIN, 10));
+        note.setFont(new Font("Segoe UI", Font.PLAIN, 11));
         note.setForeground(UiStyle.MUTED);
+        note.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JPanel top = new JPanel(new BorderLayout(8, 0));
+        top.setOpaque(false);
+        top.add(name, BorderLayout.CENTER);
+        top.add(iconBadge(iconType, true, 36, 17, accent), BorderLayout.EAST);
         JPanel labels = new JPanel();
         labels.setOpaque(false);
         labels.setLayout(new BoxLayout(labels, BoxLayout.Y_AXIS));
-        labels.add(name);
-        labels.add(Box.createVerticalStrut(8));
         labels.add(number);
-        labels.add(Box.createVerticalStrut(4));
+        labels.add(Box.createVerticalStrut(1));
         labels.add(note);
-        JPanel icon = new JPanel(new GridBagLayout()) {
-            @Override
-            protected void paintComponent(Graphics graphics) {
-                Graphics2D g2 = (Graphics2D) graphics.create();
-                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(new Color(accent.getRed(), accent.getGreen(), accent.getBlue(), 24));
-                g2.fillOval(0, 0, getWidth(), getHeight());
-                g2.dispose();
-                super.paintComponent(graphics);
-            }
-        };
-        icon.setOpaque(false);
-        icon.setPreferredSize(new Dimension(42, 42));
-        icon.add(new JLabel(new DashboardIcon(iconType, accent, 20)));
-        card.add(accentBar, BorderLayout.WEST);
+        card.add(top, BorderLayout.NORTH);
         card.add(labels, BorderLayout.CENTER);
-        card.add(icon, BorderLayout.EAST);
         return card;
     }
 
@@ -653,10 +761,7 @@ public class MainFrame extends JFrame {
         JPanel rows = new JPanel();
         rows.setOpaque(false);
         rows.setLayout(new BoxLayout(rows, BoxLayout.Y_AXIS));
-        Color[] barColors = {
-            new Color(133, 174, 231), new Color(126, 197, 165),
-            new Color(169, 155, 215), new Color(225, 172, 132)
-        };
+        Color[] barColors = { new Color(79, 133, 236) };
         int index = 0;
         for (Map.Entry<String, Integer> entry : counts.entrySet()) {
             JPanel row = new JPanel(new BorderLayout(8, 0));
@@ -715,13 +820,13 @@ public class MainFrame extends JFrame {
         details.setOpaque(false);
         details.setLayout(new BoxLayout(details, BoxLayout.Y_AXIS));
         JLabel course = new JLabel(jadwal.getMataKuliah());
-        course.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        course.setFont(new Font("Segoe UI", Font.BOLD, 12));
         course.setForeground(UiStyle.TEXT);
         JLabel lecturer = new JLabel("Dosen: " + jadwal.getNamaDosen());
-        lecturer.setFont(new Font("Segoe UI", Font.PLAIN, 10));
+        lecturer.setFont(new Font("Segoe UI", Font.PLAIN, 11));
         lecturer.setForeground(UiStyle.MUTED);
         JLabel classInfo = new JLabel(jadwal.getSemester() + "  |  Kelas " + jadwal.getKelas());
-        classInfo.setFont(new Font("Segoe UI", Font.PLAIN, 10));
+        classInfo.setFont(new Font("Segoe UI", Font.PLAIN, 11));
         classInfo.setForeground(UiStyle.MUTED);
         details.add(course);
         details.add(Box.createVerticalStrut(3));
@@ -732,11 +837,25 @@ public class MainFrame extends JFrame {
         JPanel timeAndRoom = new JPanel();
         timeAndRoom.setOpaque(false);
         timeAndRoom.setLayout(new BoxLayout(timeAndRoom, BoxLayout.Y_AXIS));
-        JLabel time = new JLabel(timeRange(jadwal));
-        time.setFont(new Font("Segoe UI", Font.BOLD, 10));
+        JLabel time = new JLabel(timeRange(jadwal), SwingConstants.CENTER) {
+            @Override
+            protected void paintComponent(Graphics graphics) {
+                Graphics2D g2 = (Graphics2D) graphics.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(UiStyle.SOFT_BLUE);
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), getHeight(), getHeight());
+                g2.dispose();
+                super.paintComponent(graphics);
+            }
+        };
+        time.setOpaque(false);
+        time.setBorder(new EmptyBorder(3, 10, 3, 10));
+        time.setAlignmentX(Component.RIGHT_ALIGNMENT);
+        time.setFont(new Font("Segoe UI", Font.BOLD, 11));
         time.setForeground(UiStyle.BLUE);
         JLabel room = new JLabel(jadwal.getHari() + "  |  " + jadwal.getRuang());
-        room.setFont(new Font("Segoe UI", Font.PLAIN, 9));
+        room.setAlignmentX(Component.RIGHT_ALIGNMENT);
+        room.setFont(new Font("Segoe UI", Font.PLAIN, 10));
         room.setForeground(UiStyle.MUTED);
         timeAndRoom.add(time);
         timeAndRoom.add(Box.createVerticalStrut(4));
@@ -768,8 +887,9 @@ public class MainFrame extends JFrame {
         JPanel empty = new JPanel();
         empty.setOpaque(false);
         empty.setLayout(new BoxLayout(empty, BoxLayout.Y_AXIS));
-        JLabel icon = new JLabel(new DashboardIcon(4, new Color(126, 157, 202), 30));
+        JPanel icon = iconBadge(4, true, 62, 28, null);
         icon.setAlignmentX(Component.CENTER_ALIGNMENT);
+        icon.setMaximumSize(new Dimension(62, 62));
         JLabel heading = new JLabel(title, SwingConstants.CENTER);
         heading.setFont(new Font("Segoe UI", Font.BOLD, 11));
         heading.setForeground(UiStyle.TEXT);
@@ -950,10 +1070,8 @@ public class MainFrame extends JFrame {
         scheduleTable.setRowHeight(44);
         scheduleTable.setSelectionBackground(new Color(214, 228, 247));
         scheduleTable.setAutoCreateRowSorter(true);
-        setColumnWidths(scheduleTable, new int[]{45, 90, 150, 125, 75, 78, 78, 75, 70, 72});
+        setColumnWidths(scheduleTable, new int[]{38, 100, 200, 170, 76, 68, 72, 66, 70, 62});
         scheduleTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        scheduleTable.getColumnModel().getColumn(1).setCellRenderer(new ScheduleBadgeRenderer(true));
-        scheduleTable.getColumnModel().getColumn(4).setCellRenderer(new ScheduleBadgeRenderer(false));
         scheduleTable.getColumnModel().getColumn(9).setCellRenderer(new TableActionRenderer());
         scheduleTable.getColumnModel().getColumn(9).setCellEditor(new TableDetailEditor());
         scheduleTable.addMouseListener(new MouseAdapter() {
@@ -1023,8 +1141,9 @@ public class MainFrame extends JFrame {
         empty.setOpaque(false);
         empty.setBorder(new EmptyBorder(20, 12, 20, 12));
         empty.setLayout(new BoxLayout(empty, BoxLayout.Y_AXIS));
-        JLabel icon = new JLabel(new DashboardIcon(1, new Color(112, 151, 202), 34));
+        JPanel icon = iconBadge(1, true, 76, 34, null);
         icon.setAlignmentX(Component.CENTER_ALIGNMENT);
+        icon.setMaximumSize(new Dimension(76, 76));
         scheduleEmptyTitle = new JLabel("", SwingConstants.CENTER);
         scheduleEmptyTitle.setFont(new Font("Segoe UI", Font.BOLD, 14));
         scheduleEmptyTitle.setForeground(UiStyle.TEXT);
@@ -1277,8 +1396,6 @@ public class MainFrame extends JFrame {
         detailTable.setAutoCreateRowSorter(true);
         detailTable.setRowHeight(40);
         setColumnWidths(detailTable, new int[]{45, 170, 90, 80, 95, 95, 90, 80});
-        detailTable.getColumnModel().getColumn(2).setCellRenderer(new ScheduleBadgeRenderer(true));
-        detailTable.getColumnModel().getColumn(3).setCellRenderer(new ScheduleBadgeRenderer(false));
         JScrollPane detailScroll = new JScrollPane(detailTable);
         detailScroll.setBorder(BorderFactory.createLineBorder(UiStyle.BORDER));
         detailScroll.getViewport().setBackground(Color.WHITE);
@@ -1494,25 +1611,42 @@ public class MainFrame extends JFrame {
         information.setLayout(new BoxLayout(information, BoxLayout.Y_AXIS));
         information.add(name);
         information.add(Box.createVerticalStrut(7));
-        JLabel coursesLine = new JLabel(courses.size() + " mata kuliah  |  "
-                + scheduleCount + " jadwal mengajar");
-        coursesLine.setFont(new Font("Segoe UI", Font.PLAIN, 11));
-        coursesLine.setForeground(UiStyle.MUTED);
-        JLabel semestersLine = new JLabel("Semester: " + (semesters.isEmpty()
-                ? "-" : String.join(", ", semesters)));
-        semestersLine.setFont(new Font("Segoe UI", Font.PLAIN, 10));
-        semestersLine.setForeground(UiStyle.MUTED);
-        information.add(coursesLine);
-        information.add(Box.createVerticalStrut(4));
-        information.add(semestersLine);
+        JPanel countChips = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        countChips.setOpaque(false);
+        countChips.setAlignmentX(Component.LEFT_ALIGNMENT);
+        countChips.add(chip(courses.size() + " mata kuliah", PILL_PALETTE[0]));
+        countChips.add(Box.createHorizontalStrut(6));
+        countChips.add(chip(scheduleCount + " jadwal", PILL_PALETTE[1]));
+        JPanel semesterChips = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        semesterChips.setOpaque(false);
+        semesterChips.setAlignmentX(Component.LEFT_ALIGNMENT);
+        if (semesters.isEmpty()) {
+            JLabel none = new JLabel("Belum ada semester");
+            none.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+            none.setForeground(UiStyle.MUTED);
+            semesterChips.add(none);
+        } else {
+            for (String semester : semesters) {
+                semesterChips.add(chip(semester, pillColors("Semester", semester)));
+                semesterChips.add(Box.createHorizontalStrut(6));
+            }
+        }
+        information.add(countChips);
+        information.add(Box.createVerticalStrut(6));
+        information.add(semesterChips);
         JButton view = UiStyle.secondaryButton("Lihat Jadwal");
         view.addActionListener(event -> openDetail.run());
         JPanel content = new JPanel(new BorderLayout(0, 10));
         content.setOpaque(false);
         content.add(information, BorderLayout.CENTER);
         content.add(view, BorderLayout.SOUTH);
-        card.add(new LecturerAvatar(initials(lecturerName), accents[index % accents.length]),
-                BorderLayout.WEST);
+        JPanel avatarHolder = new JPanel(new GridBagLayout());
+        avatarHolder.setOpaque(false);
+        GridBagConstraints avatarConstraints = new GridBagConstraints();
+        avatarConstraints.anchor = GridBagConstraints.NORTH;
+        avatarConstraints.weighty = 1;
+        avatarHolder.add(new LecturerAvatar(initials(lecturerName), UiStyle.BLUE), avatarConstraints);
+        card.add(avatarHolder, BorderLayout.WEST);
         card.add(content, BorderLayout.CENTER);
         return card;
     }
@@ -1880,7 +2014,6 @@ public class MainFrame extends JFrame {
         table.setRowHeight(44);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         setColumnWidths(table, new int[]{55, 280, 190, 130, 125});
-        table.getColumnModel().getColumn(2).setCellRenderer(new ScheduleBadgeRenderer(true));
         table.getColumnModel().getColumn(4).setCellRenderer(new TableActionRenderer());
 
         JPanel empty = new JPanel();
@@ -2266,9 +2399,9 @@ public class MainFrame extends JFrame {
         heading.setOpaque(false);
         JPanel icon = new JPanel(new GridBagLayout());
         icon.setOpaque(true);
-        icon.setBackground(new Color(accent.getRed(), accent.getGreen(), accent.getBlue(), 24));
+        icon.setBackground(UiStyle.SOFT_BLUE);
         icon.setPreferredSize(new Dimension(38, 38));
-        icon.add(new JLabel(new DashboardIcon(iconType, accent, 20)));
+        icon.add(new JLabel(new DashboardIcon(iconType, UiStyle.BLUE, 20)));
         JPanel labels = new JPanel();
         labels.setOpaque(false);
         labels.setLayout(new BoxLayout(labels, BoxLayout.Y_AXIS));
@@ -2320,19 +2453,46 @@ public class MainFrame extends JFrame {
     }
 
     private JPanel pageHeading(String title, String description) {
+        JPanel banner = new JPanel(new BorderLayout()) {
+            @Override
+            protected void paintComponent(Graphics graphics) {
+                Graphics2D g2 = (Graphics2D) graphics.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                int w = getWidth();
+                int h = getHeight() - 4;
+                java.awt.Shape clip = new java.awt.geom.RoundRectangle2D.Float(0, 0, w, h, 20, 20);
+                g2.setColor(new Color(24, 48, 82, 22));
+                g2.fillRoundRect(0, 4, w, h, 20, 20);
+                g2.setPaint(new java.awt.GradientPaint(0, 0, new Color(15, 32, 64), w, h, new Color(37, 99, 235)));
+                g2.fill(clip);
+                g2.setClip(clip);
+                g2.setColor(new Color(255, 255, 255, 20));
+                g2.fillOval(w - 150, -80, 230, 230);
+                g2.setColor(new Color(255, 255, 255, 13));
+                g2.fillOval(w - 290, h - 70, 170, 170);
+                g2.dispose();
+                super.paintComponent(graphics);
+            }
+        };
+        banner.setOpaque(false);
+        banner.setBorder(new EmptyBorder(18, 24, 22, 24));
         JPanel labels = new JPanel();
         labels.setOpaque(false);
         labels.setLayout(new BoxLayout(labels, BoxLayout.Y_AXIS));
         JLabel heading = new JLabel(title);
-        heading.setFont(new Font("Segoe UI", Font.BOLD, 25));
-        heading.setForeground(UiStyle.TEXT);
+        heading.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        heading.setForeground(Color.WHITE);
+        heading.setAlignmentX(Component.LEFT_ALIGNMENT);
         JLabel subtitle = new JLabel(description);
-        subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        subtitle.setForeground(UiStyle.MUTED);
+        subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        subtitle.setForeground(new Color(206, 221, 243));
+        subtitle.setAlignmentX(Component.LEFT_ALIGNMENT);
         labels.add(heading);
-        labels.add(Box.createVerticalStrut(5));
+        labels.add(Box.createVerticalStrut(4));
         labels.add(subtitle);
-        return labels;
+        banner.add(labels, BorderLayout.WEST);
+        banner.setMaximumSize(new Dimension(Integer.MAX_VALUE, banner.getPreferredSize().height));
+        return banner;
     }
 
     private JPanel verticalPage() {
@@ -2574,6 +2734,10 @@ public class MainFrame extends JFrame {
         JLabel title = new JLabel(label);
         title.setFont(new Font("Segoe UI", Font.BOLD, 11));
         title.setForeground(UiStyle.MUTED);
+        title.setAlignmentX(Component.LEFT_ALIGNMENT);
+        input.setAlignmentX(Component.LEFT_ALIGNMENT);
+        wrapper.setAlignmentX(Component.LEFT_ALIGNMENT);
+        input.setPreferredSize(new Dimension(input.getPreferredSize().width, 36));
         input.setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
         wrapper.add(title);
         wrapper.add(Box.createVerticalStrut(5));
@@ -2634,7 +2798,7 @@ public class MainFrame extends JFrame {
 
     private void styleTable(JTable table) {
         table.setRowHeight(39);
-        table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        table.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
         table.setFont(UiStyle.BODY_FONT);
         table.setForeground(UiStyle.TEXT);
         table.setBackground(Color.WHITE);
@@ -2644,17 +2808,19 @@ public class MainFrame extends JFrame {
         table.setGridColor(new Color(238, 242, 247));
         table.setIntercellSpacing(new Dimension(0, 1));
         table.setFillsViewportHeight(true);
+        final Color headerBackground = new Color(241, 245, 249);
+        final Color headerForeground = new Color(71, 85, 105);
         table.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 11));
         table.getTableHeader().setOpaque(true);
-        table.getTableHeader().setBackground(UiStyle.NAVY);
-        table.getTableHeader().setForeground(Color.WHITE);
+        table.getTableHeader().setBackground(headerBackground);
+        table.getTableHeader().setForeground(headerForeground);
         table.getTableHeader().setPreferredSize(new Dimension(0, 42));
-        table.getTableHeader().setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, UiStyle.NAVY));
+        table.getTableHeader().setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, UiStyle.BORDER));
         table.getTableHeader().setDefaultRenderer(new DefaultTableCellRenderer() {
             {
                 setOpaque(true);
-                setBackground(UiStyle.NAVY);
-                setForeground(Color.WHITE);
+                setBackground(headerBackground);
+                setForeground(headerForeground);
                 setFont(new Font("Segoe UI", Font.BOLD, 11));
                 setHorizontalAlignment(SwingConstants.CENTER);
                 setBorder(new EmptyBorder(0, 8, 0, 8));
@@ -2664,8 +2830,8 @@ public class MainFrame extends JFrame {
             public Component getTableCellRendererComponent(JTable source, Object value,
                     boolean selected, boolean focused, int row, int column) {
                 super.getTableCellRendererComponent(source, value, selected, focused, row, column);
-                setBackground(UiStyle.NAVY);
-                setForeground(Color.WHITE);
+                setBackground(headerBackground);
+                setForeground(headerForeground);
                 return this;
             }
         });
@@ -2699,6 +2865,7 @@ public class MainFrame extends JFrame {
                     boolean selected, boolean focused, int row, int column) {
                 Component cell = super.getTableCellRendererComponent(source, value, selected, focused, row, column);
                 setBorder(new EmptyBorder(0, 10, 0, 8));
+                setToolTipText(value == null || value.toString().isEmpty() ? null : value.toString());
                 String columnName = source.getModel().getColumnName(
                         source.convertColumnIndexToModel(column));
                 boolean centered = "No".equalsIgnoreCase(columnName)
@@ -2718,14 +2885,126 @@ public class MainFrame extends JFrame {
                 return cell;
             }
         };
+        final PillLabel pill = new PillLabel();
+        javax.swing.table.TableCellRenderer pillRenderer = new javax.swing.table.TableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable source, Object value,
+                    boolean selected, boolean focused, int row, int column) {
+                String text = value == null ? "" : value.toString();
+                String columnName = source.getModel().getColumnName(source.convertColumnIndexToModel(column));
+                Color rowColor = selected ? source.getSelectionBackground()
+                        : row == hoveredRow[0] ? new Color(233, 242, 255)
+                        : row % 2 == 0 ? Color.WHITE : new Color(248, 250, 253);
+                pill.update(text, rowColor, pillColors(columnName, text));
+                return pill;
+            }
+        };
         for (int column = 0; column < table.getColumnCount(); column++) {
-            table.getColumnModel().getColumn(column).setCellRenderer(renderer);
+            String name = table.getModel().getColumnName(table.convertColumnIndexToModel(column));
+            boolean badge = "Semester".equalsIgnoreCase(name) || "Hari".equalsIgnoreCase(name)
+                    || "Kelas".equalsIgnoreCase(name);
+            table.getColumnModel().getColumn(column).setCellRenderer(badge ? pillRenderer : renderer);
+        }
+    }
+
+    private static final Color[][] PILL_PALETTE = {
+        {new Color(219, 234, 254), new Color(29, 78, 216)},
+        {new Color(209, 250, 229), new Color(4, 120, 87)},
+        {new Color(237, 233, 254), new Color(109, 40, 217)},
+        {new Color(254, 243, 199), new Color(180, 83, 9)},
+        {new Color(255, 228, 230), new Color(190, 18, 60)},
+        {new Color(226, 232, 240), new Color(51, 65, 85)}
+    };
+
+    private static Color[] pillColors(String columnName, String text) {
+        if ("Hari".equalsIgnoreCase(columnName)) {
+            String day = text.toLowerCase(Locale.ROOT);
+            if (day.startsWith("senin")) return PILL_PALETTE[0];
+            if (day.startsWith("selasa")) return PILL_PALETTE[1];
+            if (day.startsWith("rabu")) return PILL_PALETTE[2];
+            if (day.startsWith("kamis")) return PILL_PALETTE[3];
+            if (day.startsWith("jumat")) return PILL_PALETTE[4];
+            return PILL_PALETTE[5];
+        }
+        if ("Semester".equalsIgnoreCase(columnName)) {
+            int number = 0;
+            for (char ch : text.toCharArray()) {
+                if (Character.isDigit(ch)) number = number * 10 + (ch - '0');
+            }
+            return PILL_PALETTE[Math.max(0, number - 1) % 4];
+        }
+        return PILL_PALETTE[5];
+    }
+
+    private JLabel chip(String text, Color[] colors) {
+        PillLabel label = new PillLabel();
+        label.update(text, null, colors);
+        label.setAlignmentX(Component.LEFT_ALIGNMENT);
+        return label;
+    }
+
+    /** Label berbentuk kapsul berwarna untuk sel tabel dan kartu. */
+    private static final class PillLabel extends JLabel {
+        private Color rowColor;
+        private Color fill = PILL_PALETTE[5][0];
+        private Color ink = PILL_PALETTE[5][1];
+        private boolean padded;
+
+        private PillLabel() {
+            setFont(new Font("Segoe UI", Font.BOLD, 11));
+            setOpaque(false);
+        }
+
+        private void update(String text, Color rowColor, Color[] colors) {
+            setText(text);
+            this.rowColor = rowColor;
+            this.fill = colors[0];
+            this.ink = colors[1];
+            this.padded = rowColor == null;
+        }
+
+        @Override
+        public Dimension getPreferredSize() {
+            java.awt.FontMetrics metrics = getFontMetrics(getFont());
+            return new Dimension(metrics.stringWidth(getText()) + 22, padded ? 22 : 28);
+        }
+
+        @Override
+        protected void paintComponent(Graphics graphics) {
+            Graphics2D g2 = (Graphics2D) graphics.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+            if (rowColor != null) {
+                g2.setColor(rowColor);
+                g2.fillRect(0, 0, getWidth(), getHeight());
+            }
+            java.awt.FontMetrics metrics = g2.getFontMetrics(getFont());
+            int pillWidth = Math.min(getWidth() - 8, metrics.stringWidth(getText()) + 22);
+            int pillHeight = padded ? getHeight() : 24;
+            int x = padded ? 0 : (getWidth() - pillWidth) / 2;
+            int y = (getHeight() - pillHeight) / 2;
+            g2.setColor(fill);
+            g2.fillRoundRect(x, y, pillWidth, pillHeight, pillHeight, pillHeight);
+            g2.setColor(ink);
+            g2.setFont(getFont());
+            String shown = getText();
+            int textX = x + (pillWidth - metrics.stringWidth(shown)) / 2;
+            int textY = y + (pillHeight + metrics.getAscent() - metrics.getDescent()) / 2;
+            g2.drawString(shown, textX, textY);
+            g2.dispose();
         }
     }
 
     private void setColumnWidths(JTable table, int[] widths) {
         for (int column = 0; column < widths.length && column < table.getColumnCount(); column++) {
-            table.getColumnModel().getColumn(column).setPreferredWidth(widths[column]);
+            javax.swing.table.TableColumn tableColumn = table.getColumnModel().getColumn(column);
+            tableColumn.setPreferredWidth(widths[column]);
+            if (widths[column] >= 140) {
+                tableColumn.setMinWidth(90);
+            } else {
+                tableColumn.setMinWidth(widths[column]);
+                tableColumn.setMaxWidth(widths[column] + 40);
+            }
         }
     }
 
@@ -2812,9 +3091,9 @@ public class MainFrame extends JFrame {
     private static final class TableActionRenderer extends JButton implements TableCellRenderer {
         private TableActionRenderer() {
             setText("Detail");
-            setFont(new Font("Segoe UI", Font.BOLD, 10));
+            setFont(new Font("Segoe UI", Font.BOLD, 11));
             setForeground(UiStyle.BLUE);
-            setBackground(new Color(231, 240, 251));
+            setBackground(Color.WHITE);
             setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
             setFocusPainted(false);
             setOpaque(true);
@@ -2825,6 +3104,8 @@ public class MainFrame extends JFrame {
         public Component getTableCellRendererComponent(JTable table, Object value,
                 boolean selected, boolean focused, int row, int column) {
             setText(value == null ? "Detail" : value.toString());
+            setBackground(selected ? table.getSelectionBackground()
+                    : row % 2 == 0 ? Color.WHITE : new Color(248, 250, 253));
             return this;
         }
     }

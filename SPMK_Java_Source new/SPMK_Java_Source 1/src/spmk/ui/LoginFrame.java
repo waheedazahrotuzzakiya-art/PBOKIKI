@@ -148,8 +148,8 @@ public class LoginFrame extends JFrame {
 
     private JPanel buildLoginCard() {
         JPanel card = UiStyle.premiumCardPanel(new BorderLayout(), 24);
-        card.setBorder(new EmptyBorder(31, 38, 26, 38));
-        card.setPreferredSize(new Dimension(432, 548));
+        card.setBorder(new EmptyBorder(32, 40, 28, 40));
+        card.setPreferredSize(new Dimension(440, 648));
 
         JPanel content = new JPanel();
         content.setOpaque(false);
@@ -160,16 +160,22 @@ public class LoginFrame extends JFrame {
             protected void paintComponent(Graphics graphics) {
                 Graphics2D g2 = (Graphics2D) graphics.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(new Color(235, 243, 255));
-                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 12, 12);
+                g2.setColor(new Color(232, 240, 254));
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 14, 14);
                 g2.dispose();
                 super.paintComponent(graphics);
             }
         };
         academicMark.setOpaque(false);
-        academicMark.setPreferredSize(new Dimension(38, 38));
-        academicMark.setMaximumSize(new Dimension(38, 38));
-        academicMark.add(new AcademicIcon());
+        academicMark.setPreferredSize(new Dimension(48, 48));
+        academicMark.setMinimumSize(new Dimension(48, 48));
+        academicMark.setMaximumSize(new Dimension(48, 48));
+        javax.swing.ImageIcon markLogo = UiStyle.logoIcon(32);
+        if (markLogo != null) {
+            academicMark.add(new JLabel(markLogo));
+        } else {
+            academicMark.add(new AcademicIcon());
+        }
         academicMark.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JLabel title = new JLabel("Selamat Datang Kembali!");
@@ -177,7 +183,7 @@ public class LoginFrame extends JFrame {
         title.setForeground(UiStyle.TEXT);
         title.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JLabel subtitle = new JLabel("<html>Silakan masuk untuk mengakses sistem akademik.</html>");
+        JLabel subtitle = new JLabel("Silakan masuk untuk mengakses sistem akademik.");
         subtitle.setFont(FONT_REGULAR);
         subtitle.setForeground(UiStyle.MUTED);
         subtitle.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -188,7 +194,7 @@ public class LoginFrame extends JFrame {
         passwordField.setToolTipText("Masukkan password");
 
         content.add(academicMark);
-        content.add(Box.createVerticalStrut(10));
+        content.add(Box.createVerticalStrut(14));
         content.add(title);
         content.add(Box.createVerticalStrut(7));
         content.add(subtitle);
@@ -236,14 +242,14 @@ public class LoginFrame extends JFrame {
         content.add(loginButton);
 
         JLabel note = new JLabel(
-                "<html><div style='text-align:center'>Login simulasi; username dan password tidak "
-                + "diverifikasi.<br>Pada role Dosen, hanya jadwal dengan username yang cocok yang ditampilkan.</div></html>",
+                "<html><div style='text-align:center'>Login simulasi; username dan password tidak diverifikasi.<br>"
+                + "Pada role Dosen, hanya jadwal dengan username yang<br>cocok yang ditampilkan.</div></html>",
                 SwingConstants.CENTER);
         note.setFont(new Font("Segoe UI", Font.PLAIN, 11));
         note.setForeground(UiStyle.MUTED);
-        note.setAlignmentX(Component.CENTER_ALIGNMENT);
-        note.setPreferredSize(new Dimension(340, 42));
-        note.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
+        note.setAlignmentX(Component.LEFT_ALIGNMENT);
+        note.setPreferredSize(new Dimension(340, 64));
+        note.setMaximumSize(new Dimension(Integer.MAX_VALUE, 64));
         content.add(Box.createVerticalStrut(10));
         content.add(new SeparatorRule());
         content.add(Box.createVerticalStrut(8));
@@ -397,6 +403,7 @@ public class LoginFrame extends JFrame {
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g2.setColor(new Color(113, 135, 166));
             g2.setStroke(new BasicStroke(1.7f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g2.translate(0, (getHeight() - 20) / 2 - 1);
             if (lock) {
                 g2.drawRoundRect(4, 9, 12, 9, 2, 2);
                 g2.drawArc(6, 3, 8, 12, 0, 180);
@@ -478,10 +485,10 @@ public class LoginFrame extends JFrame {
                 Graphics2D g2 = (Graphics2D) graphics.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
                 if (isSelected()) {
-                    g2.setColor(new Color(231, 240, 255));
+                    g2.setColor(ROYAL_BLUE);
                     g2.fillRoundRect(0, 0, getWidth(), getHeight(), 12, 12);
-                    g2.setColor(new Color(91, 143, 226));
-                    setForeground(new Color(38, 91, 181));
+                    g2.setColor(ROYAL_BLUE);
+                    setForeground(Color.WHITE);
                 } else {
                     g2.setColor(getModel().isRollover()
                             ? new Color(241, 245, 251) : new Color(247, 249, 252));
@@ -519,7 +526,7 @@ public class LoginFrame extends JFrame {
                 Graphics2D g2 = (Graphics2D) graphics.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
                 g2.setColor(component instanceof JToggleButton && ((JToggleButton) component).isSelected()
-                        ? new Color(46, 99, 194) : new Color(119, 136, 160));
+                        ? Color.WHITE : new Color(119, 136, 160));
                 g2.setStroke(new BasicStroke(1.4f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
                 if (roleIndex == 0) {
                     g2.drawRoundRect(x + 2, y + 3, 11, 9, 2, 2);
@@ -606,7 +613,7 @@ public class LoginFrame extends JFrame {
                 setBorder(new EmptyBorder(5, 7, 5, 5));
                 JLabel icon = new JLabel(new TinyCheckIcon());
                 JLabel label = new JLabel("<html><div style='text-align:left'>" + text + "</div></html>");
-                label.setFont(new Font("Segoe UI", Font.BOLD, 9));
+                label.setFont(new Font("Segoe UI", Font.BOLD, 10));
                 label.setForeground(new Color(229, 239, 255));
                 add(icon, BorderLayout.WEST);
                 add(label, BorderLayout.CENTER);
